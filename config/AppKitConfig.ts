@@ -40,4 +40,8 @@ export const appKit = createAppKit({
       universal: "YOUR_APP_UNIVERSAL_LINK.com",
     },
   },
+  features: {
+    showWallets: false,
+    socials: ["google", "x", "facebook"],
+  },
 });
