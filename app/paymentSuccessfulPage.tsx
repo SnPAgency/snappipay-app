@@ -1,10 +1,17 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity, Dimensions } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  TouchableOpacity,
+  Dimensions,
+} from "react-native";
 import { Link } from "expo-router";
-import { useLocalSearchParams } from 'expo-router';
-import React, { useRef } from 'react';
-import LottieView from 'lottie-react-native';
+import { useLocalSearchParams } from "expo-router";
+import React, { useRef } from "react";
+import LottieView from "lottie-react-native";
 
-const { width, height } = Dimensions.get('window');
+const { width, height } = Dimensions.get("window");
 
 const PaymentSuccessful: React.FC = () => {
   const { feedback, output } = useLocalSearchParams<{
@@ -13,20 +20,21 @@ const PaymentSuccessful: React.FC = () => {
   }>();
   const animationRef = useRef<LottieView>(null);
 
-  // Remove useEffect since autoPlay={true} handles the animation automatically
-
-  return(
+  return (
     <View style={styles.container}>
       <View
         style={{
           paddingTop: 40,
           paddingHorizontal: 20,
-          marginBottom: 20
+          marginBottom: 20,
         }}
       >
         <Link href="/home" asChild>
           <TouchableOpacity>
-            <Image source={require('../assets/back-arrow.png')} style={{height: 30, width: 30}}/>
+            <Image
+              source={require("../assets/back-arrow.png")}
+              style={{ height: 30, width: 30 }}
+            />
           </TouchableOpacity>
         </Link>
       </View>
@@ -35,7 +43,7 @@ const PaymentSuccessful: React.FC = () => {
         {/* Lottie Animation replacing the static image */}
         <LottieView
           ref={animationRef}
-          source={require('../assets/success-animation.json')}
+          source={require("../assets/success-animation.json")}
           style={styles.successAnimation}
           autoPlay={true}
           loop={false}
@@ -45,13 +53,9 @@ const PaymentSuccessful: React.FC = () => {
       </View>
 
       <View style={styles.bottomSection}>
-        <Link 
+        <Link
           href={{
-            pathname: '/home',
-            params: {
-              feedback: 'Payment Failed!',
-              output: 'Purchase of 0.0003 BTC failed.'
-            }
+            pathname: "/home",
           }}
           style={styles.continueButton}
         >
@@ -59,8 +63,8 @@ const PaymentSuccessful: React.FC = () => {
         </Link>
       </View>
     </View>
-  )
-}
+  );
+};
 
 export default PaymentSuccessful;
 
@@ -72,8 +76,8 @@ const styles = StyleSheet.create({
   },
   middleSection: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     paddingHorizontal: 20,
   },
   successAnimation: {
@@ -93,7 +97,7 @@ const styles = StyleSheet.create({
     fontFamily: "Manrope",
     fontWeight: "600",
     marginBottom: 10,
-    textAlign: 'center',
+    textAlign: "center",
   },
   text2: {
     color: "#D1D5DB",
@@ -102,22 +106,22 @@ const styles = StyleSheet.create({
     fontWeight: "400",
     fontFamily: "Manrope",
     marginBottom: 10,
-    textAlign: 'center',
+    textAlign: "center",
   },
   continueButton: {
-    backgroundColor: '#755ae2',
+    backgroundColor: "#755ae2",
     paddingVertical: 18,
     paddingHorizontal: 32,
     borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     width: "100%",
-    textAlign: "center"
+    textAlign: "center",
   },
   continueButtonText: {
     fontSize: 14,
-    fontWeight: '400',
-    color: '#fff',
-    fontFamily: 'Manrope',
+    fontWeight: "400",
+    color: "#fff",
+    fontFamily: "Manrope",
   },
 });
