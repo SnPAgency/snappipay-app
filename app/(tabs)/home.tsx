@@ -37,11 +37,13 @@ const Home = () => {
     { label: "Cardano", value: "Cardano" },
     { label: "Polkadot", value: "Polkadot" },
   ]);
+ 
+const [isBalanceVisible, setIsBalanceVisible] = useState(true);
 
-  const { provider } = useProvider();
-  const { totalBalance } = useAsset();
+const { provider } = useProvider();
+const { totalBalance } = useAsset();
 
-  console.log("provider", provider);
+console.log("provider", provider);
   return (
     <ScrollView
       style={{
@@ -110,34 +112,38 @@ const Home = () => {
               >
                 Available Balance
               </Text>
-
-              <Image
-                source={require("../../assets/open-eye-icon.png")}
-                style={{ height: 20, width: 20 }}
+    
+              <TouchableOpacity onPress={() => setIsBalanceVisible(!isBalanceVisible)}>
+              <Image 
+                source={require('../../assets/open-eye-icon.png')} 
+                style={{height: 20, width: 20}}
               />
+            </TouchableOpacity>
+
+            
             </View>
 
             <View style={{ gap: 10 }}>
-              <Text
-                style={{
-                  fontSize: 28,
-                  lineHeight: 36,
-                  color: "#FFFFFF",
-                  fontFamily: "Geist",
-                  fontWeight: "600",
-                }}
-              >
-                <Text
-                  style={{
-                    fontSize: 14,
-                    fontFamily: "Geist",
-                    fontWeight: "400",
-                  }}
-                >
-                  $
-                </Text>
-                {totalBalance.toFixed(2)}
-              </Text>
+            <Text
+              style={{
+                fontSize: 28,
+                lineHeight: 36,
+                color: "#FFFFFF",
+                fontFamily: "Geist",
+                fontWeight: "600",
+              }}
+            >
+              {isBalanceVisible ? (
+                <>
+                  <Text style={{fontSize: 14, fontFamily: "Geist", fontWeight: "400"}}>
+                    $
+                  </Text>
+                  {totalBalance.toFixed(2)}
+                </>
+              ) : (
+                "******"
+              )}
+            </Text>
             </View>
 
             <View
